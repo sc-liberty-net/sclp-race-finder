@@ -41,7 +41,9 @@ export function render(root, s, api) {
   const { update, go } = api;
   const picked = RACES.filter(r => s.picked.includes(r.id)).length;
   const list = find(RACES, s.county, s.query), groups = grouped(list);
-  const folded = new Set(s.county || s.query ? ['none', 'closed'] : ['later', 'none', 'closed']);
+  // Every group folds. Statewide, only the open ones start unfolded; a county or a search shows its races at once.
+  // The two cases keep separate fold keys, so a group folded statewide doesn't stay folded over a search result.
+  const narrowed = Boolean(s.county || s.query);
   const search = field('Search By Town', s.query, v => update(x => { x.query = v; }), { k: 'query', type: 'search', placeholder: 'Easley' });
   search.querySelector('input').addEventListener('input', () => update(() => {}));
   root.append(h('div', { class: 'page' },
@@ -56,9 +58,8 @@ export function render(root, s, api) {
         search)),
     groups.length ? groups.map(g => {
       const cards = h('div', { class: 'races' }, g.list.map(x => card(x, s, api)));
-      return folded.has(g.k)
-        ? h('details', { class: 'group', k: 'g-' + g.k }, h('summary', {}, h('h2', { text: `${g.title} (${g.list.length})` })), cards)
-        : h('section', { class: 'group' }, h('h2', { text: `${g.title} (${g.list.length})` }), cards);
+      return h('details', { class: 'group', k: (narrowed ? 'n-' : 'g-') + g.k, open: narrowed ? !['none', 'closed'].includes(g.k) : g.k === 'open' },
+        h('summary', {}, h('h2', { text: `${g.title} (${g.list.length})` })), cards);
     }) : h('section', { class: 'panel' }, h('p', { text: 'No race matches that. Try another spelling, or choose All Counties.' }),
       button('Clear Search', () => update(x => { x.query = ''; x.county = ''; }))),
     h('section', { class: 'panel' }, h('p', { class: 'muted', text: 'This covers city and town elections, special elections and some school boards. County council seats are on the map.' }),
