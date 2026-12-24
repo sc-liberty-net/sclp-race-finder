@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SCLP Race Finder</title>
+<meta name="description" content="Find the South Carolina town and city seats up for election in 2027, when filing opens and closes, and write the message that recruits someone to run.">
+<meta name="theme-color" content="#00263E">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/races.css">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="https://sclp.org" target="_blank" rel="noopener"><img src="assets/sclp-logo-darkbg.png" alt="South Carolina Libertarian Party (opens sclp.org)"></a>
+  <div class="event" id="event"></div>
+  <nav class="tabs" id="tabs" aria-label="Sections"></nav>
+</header>
+<div id="fresh"></div>
+<div id="checked"></div>
+<div id="view"></div>
+<footer class="foot">
+  <span id="offline">Everything you type stays on this device.</span>
+  <span>Dates can change. Always confirm with the elections office. Not legal advice.</span>
+  <span>Also from SCLP: <a href="https://sc-liberty-net.github.io/sclp-county-organizer/">County Organizer</a> &middot; <a href="https://sc-liberty-net.github.io/sclp-agenda-builder/">Agenda Builder</a></span>
+</footer>
+<noscript><p class="panel">This page needs JavaScript turned on.</p></noscript>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

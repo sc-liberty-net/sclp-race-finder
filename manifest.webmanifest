@@ -1,0 +1,14 @@
+{
+  "name": "SCLP Race Finder",
+  "short_name": "SCLP Races",
+  "description": "Find South Carolina town seats up for election in 2027 and recruit someone to run.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#F4F6F8",
+  "theme_color": "#00263E",
+  "icons": [
+    { "src": "assets/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
