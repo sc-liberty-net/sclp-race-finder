@@ -1,7 +1,7 @@
 // Keeps the Race Finder working with no Wi-Fi once it has been opened.
 // tools/sync-races.mjs changes CACHE whenever the dates change. Bump the number by hand
 // for any other release, so devices pick up the new files.
-const CACHE = 'sclp-races-v2-6159b813';
+const CACHE = 'sclp-races-v3-6159b813';
 const FILES = [
   './', 'index.html', 'manifest.webmanifest',
   'css/app.css', 'css/races.css',
